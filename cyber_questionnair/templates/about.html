@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}About — Cyber Awareness Platform{% endblock %}
+
+{% block content %}
+
+<nav class="navbar navbar-expand-lg public-navbar">
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            <img src="{{ url_for('static', filename='image/cac-logo.png') }}" alt="CAC" class="navbar-logo">
+            Cyber Awareness Platform
+        </a>
+
+        <div>
+            <a class="btn btn-nav-link me-2" href="/">Home</a>
+            <a class="btn btn-nav-link active me-2" href="/about">About</a>
+            <a class="btn btn-nav-link me-2" href="/services">Services</a>
+            <a class="btn btn-nav-link me-3" href="/contact">Contact</a>
+            <a class="btn btn-admin" href="/admin/login">Administrator Login</a>
+        </div>
+
+    </div>
+</nav>
+
+<section class="container py-5">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-6">
+            <span class="hero-eyebrow">Who we are</span>
+            <h1 class="hero-title display-4">About Us</h1>
+
+            <p class="lead mt-4" style="color: var(--cac-slate);">
+                The Cyber Awareness Platform helps employees improve their
+                cybersecurity knowledge through department-specific
+                assessments and practical recommendations.
+            </p>
+
+            <a href="/" class="btn btn-cac btn-lg mt-3">Back Home</a>
+        </div>
+
+        <div class="col-lg-6 text-center">
+            <div class="hero-panel">
+                <div class="hero-icon-circle">
+                    <i class="bi bi-building-fill-check"></i>
+                </div>
+                <h4 class="section-heading">Built for CAC</h4>
+                <p style="color: var(--cac-slate);">
+                    Designed internally to fit the real structure and
+                    departments of Centrale Automobile Chérifienne.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="container mb-5">
+
+    <div class="text-center mb-5">
+        <h2 class="section-heading">What We Stand For</h2>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="feature-icon-circle">
+                        <i class="bi bi-bullseye"></i>
+                    </div>
+                    <h4 class="section-heading" style="font-size: 1.15rem;">Our Mission</h4>
+                    <p style="color: var(--cac-slate);">
+                        Reduce human-related security risks through
+                        continuous, practical awareness training.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="feature-icon-circle">
+                        <i class="bi bi-eye-fill"></i>
+                    </div>
+                    <h4 class="section-heading" style="font-size: 1.15rem;">Our Vision</h4>
+                    <p style="color: var(--cac-slate);">
+                        A company where every employee is a confident
+                        first line of defense against cyber threats.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="feature-icon-circle">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <h4 class="section-heading" style="font-size: 1.15rem;">Our People</h4>
+                    <p style="color: var(--cac-slate);">
+                        Built with and for CAC employees across every
+                        department — IT, Finance, HR, Sales and more.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="public-footer text-white text-center p-4">
+    <h5>Cyber Awareness Platform</h5>
+    <p>Internship Project • Centrale Automobile Chérifienne</p>
+    <small>© 2026 All Rights Reserved</small>
+</footer>
+
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Questionnaire management
+{% endblock %}
+
+{% block content %}
+<div class="app-shell">
+
+    {% include "_sidebar.html" %}
+
+    <div class="app-main">
+
+        <div class="app-topbar">
+            <div>
+                <h1>Questionnaires</h1>
+                <div class="subtitle">Create, edit, and manage awareness-raising questionnaires.</div>
+            </div>
+            <a href="/ajouter" class="btn btn-danger">
+                <i class="bi bi-plus-circle"></i> New questionnaire
+            </a>
+        </div>
+
+        <div class="app-content">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Number of Questions</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% if questionnaires %}
+
+                    {% for questionnaire in questionnaires %}
+                    <tr>
+                        <td>{{ questionnaire.nom }}</td>
+                        <td>{{ questionnaire.departement }}</td>
+                        <td>{{ questionnaire.nb_questions }}</td>
+                        <td>
+                            {% if questionnaire.statut == "Actif" %}
+                                <span class="badge bg-success">{{ questionnaire.statut }}</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ questionnaire.statut }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="/questionnaire/{{ questionnaire.id }}/questions" class="btn btn-outline-primary btn-sm">
+                                Questions
+                            </a>
+                            <a href="/modifier/{{ questionnaire.id }}" class="btn btn-primary btn-sm">
+                                Edit
+                            </a>
+                            <form action="/supprimer/{{ questionnaire.id }}" method="POST" style="display:inline;"
+                                  onsubmit="return confirm('Delete the questionnaire « {{ questionnaire.nom }} » ? This action is irreversible.');">
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">Aucun questionnaire disponible.</td>
+                    </tr>
+                {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

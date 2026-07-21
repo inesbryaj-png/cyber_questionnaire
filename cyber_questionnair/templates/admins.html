@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Administrators{% endblock %}
+
+{% block content %}
+
+<div class="app-shell">
+
+    {% include "_sidebar.html" %}
+
+    <div class="app-main">
+
+        <div class="app-topbar">
+            <div>
+                <h1>Administrators</h1>
+                <div class="subtitle">Manage administrator accounts</div>
+            </div>
+
+            <a href="/admin/add" class="btn btn-cac">
+                <i class="bi bi-person-plus"></i> Add Administrator
+            </a>
+        </div>
+
+        <div class="app-content">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <table class="table table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for admin in admins %}
+
+                    <tr>
+                        <td class="font-monospace">{{ admin.id }}</td>
+                        <td>{{ admin.username }}</td>
+                        <td>{{ admin.email }}</td>
+                        <td>{{ admin.role }}</td>
+
+                        <td>
+                            <a href="/admin/edit/{{ admin.id }}" class="btn btn-primary btn-sm">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+
+                            <form action="/admin/delete/{{ admin.id }}" method="POST" style="display:inline;">
+                                <button class="btn btn-danger btn-sm" onclick="return confirm('Delete this administrator?')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

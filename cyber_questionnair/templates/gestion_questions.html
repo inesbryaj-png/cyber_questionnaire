@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Questions — {{ questionnaire.nom }}{% endblock %}
+
+{% block content %}
+<div class="app-shell">
+
+    {% include "_sidebar.html" %}
+
+    <div class="app-main">
+
+        <div class="app-topbar">
+            <div>
+                <h1>{{ questionnaire.nom }}</h1>
+                <div class="subtitle">{{ questionnaire.departement }} — Questions</div>
+            </div>
+            <a href="/questionnaire/{{ questionnaire.id }}/ajouter_question" class="btn btn-danger">
+                <i class="bi bi-plus-circle"></i> Add Question
+            </a>
+        </div>
+
+        <div class="app-content">
+
+            {% if questions %}
+
+                {% for item in questions %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5>{{ loop.index }}. {{ item.question.texte }}</h5>
+                        <ul class="list-unstyled mt-3">
+                            {% for c in item.choix %}
+                            <li class="mb-1">
+                                {% if c.est_correct %}
+                                    <span class="badge bg-success">✓</span>
+                                {% else %}
+                                    <span class="badge bg-light text-dark">—</span>
+                                {% endif %}
+                                {{ c.texte }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                {% endfor %}
+
+            {% else %}
+                <p class="text-muted text-center">No questions added yet.</p>
+            {% endif %}
+
+            <a href="/questionnaires" class="btn btn-secondary mt-3">← Back to Questionnaires</a>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

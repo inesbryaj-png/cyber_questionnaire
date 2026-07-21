@@ -1,0 +1,64 @@
+<div class="app-sidebar">
+
+    <div class="logo-header">
+        <img src="{{ url_for('static', filename='image/logo-CAC.png') }}" alt="CAC">
+    </div>
+
+    <span class="logo-sub">Cyber Awareness</span>
+
+    <hr>
+
+    <a href="/dashboard"
+       class="nav-item {% if request.path == '/dashboard' %}active{% endif %}">
+        <i class="bi bi-speedometer2"></i>
+        Dashboard
+    </a>
+
+    <a href="/questionnaires"
+       class="nav-item {% if '/questionnaire' in request.path or request.path == '/questionnaires' %}active{% endif %}">
+        <i class="bi bi-ui-checks-grid"></i>
+        Questionnaires
+    </a>
+
+    <a href="/employees"
+       class="nav-item {% if '/employee' in request.path or request.path == '/employees' %}active{% endif %}">
+        <i class="bi bi-people-fill"></i>
+        Employees
+    </a>
+
+    <a href="/departments"
+       class="nav-item {% if '/department' in request.path or request.path == '/departments' %}active{% endif %}">
+        <i class="bi bi-building"></i>
+        Departments
+    </a>
+
+    <a href="/results"
+       class="nav-item {% if request.path == '/results' %}active{% endif %}">
+        <i class="bi bi-clipboard-data"></i>
+        Results
+    </a>
+
+<a href="/training-needed" class="nav-item {% if request.path == '/training-needed' %}active{% endif %}">
+    <i class="bi bi-exclamation-triangle"></i> Training Needed
+</a>
+
+    <a href="/statistics"
+       class="nav-item {% if request.path == '/statistics' %}active{% endif %}">
+        <i class="bi bi-bar-chart-line"></i>
+        Statistics
+    </a>
+
+    <a href="/settings"
+       class="nav-item {% if request.path == '/settings' %}active{% endif %}">
+        <i class="bi bi-gear-fill"></i>
+        Settings
+    </a>
+
+ <hr>
+
+<a href="/logout" class="nav-item text-danger">
+    <i class="bi bi-box-arrow-right"></i>
+    Logout
+</a>
+
+</div>

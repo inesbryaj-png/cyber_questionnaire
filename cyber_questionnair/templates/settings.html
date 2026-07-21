@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+
+<div class="app-shell">
+
+    {% include "_sidebar.html" %}
+
+    <div class="app-main">
+
+        <div class="app-topbar">
+            <div>
+                <h1>Settings</h1>
+                <div class="subtitle">Manage your administrator account</div>
+            </div>
+        </div>
+
+        <div class="app-content">
+
+            <div class="row g-4">
+
+               <div class="col-lg-5">
+
+    <div class="card">
+
+        <div class="card-header">
+            My Profile
+        </div>
+
+        <div class="card-body">
+
+            <p>
+                <strong>Username:</strong>
+                {{ admin.username }}
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                {{ admin.email }}
+            </p>
+
+            <p class="mb-0">
+                <strong>Role:</strong>
+                {{ admin.role }}
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="mt-3 d-grid">
+
+        <a href="/admins" class="btn btn-dark">
+
+            <i class="bi bi-people-fill"></i>
+
+            Manage Administrators
+
+        </a>
+
+    </div>
+
+</div>
+                <div class="col-lg-7">
+                    <div class="card">
+                        <div class="card-header">Change Password</div>
+                        <div class="card-body">
+
+                            {% if message %}
+                            <div class="alert alert-{{ message_type }}">
+                                {{ message }}
+                            </div>
+                            {% endif %}
+
+                            <form method="POST">
+<input type="hidden" name="form_action" value="change_password">
+                                <div class="mb-3">
+                                    <label class="form-label">Current Password</label>
+                                    <input type="password" name="current_password" class="form-control" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">New Password</label>
+                                    <input type="password" name="new_password" class="form-control" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Confirm New Password</label>
+                                    <input type="password" name="confirm_password" class="form-control" required>
+                                </div>
+
+                                <button type="submit" class="btn btn-cac">Update Password</button>
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                    <div class="card mt-4">
+                        <div class="card-header">Training Threshold</div>
+                        <div class="card-body">
+
+                            <p style="color: var(--cac-slate);">
+                                Employees scoring below this percentage will appear on the "Training Needed" page. Current value: <strong>{{ current_threshold }}%</strong>
+                            </p>
+
+                            <form method="POST">
+                                <input type="hidden" name="form_action" value="update_threshold">
+
+                                <div class="mb-3">
+                                    <label class="form-label">New Threshold (%)</label>
+                                    <input type="number" name="training_threshold" class="form-control" min="1" max="100" value="{{ current_threshold }}" required>
+                                </div>
+
+                                <button type="submit" class="btn btn-cac">Update Threshold</button>
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Administrator{% endblock %}
+
+{% block content %}
+
+<div class="app-shell">
+
+    {% include "_sidebar.html" %}
+
+    <div class="app-main">
+
+        <div class="app-topbar">
+
+            <div>
+                <h1>Edit Administrator</h1>
+                <div class="subtitle">
+                    Update administrator information
+                </div>
+            </div>
+
+        </div>
+
+        <div class="app-content">
+
+            <div class="card shadow" style="max-width:700px;">
+
+                <div class="card-body">
+
+                    <form method="POST">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Username
+                            </label>
+
+                            <input
+                                type="text"
+                                name="username"
+                                class="form-control"
+                                value="{{ admin.username }}"
+                                required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Email
+                            </label>
+
+                            <input
+                                type="email"
+                                name="email"
+                                class="form-control"
+                                value="{{ admin.email }}"
+                                required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Role
+                            </label>
+
+                            <select
+                                name="role"
+                                class="form-select">
+
+                                <option value="Administrator"
+                                {% if admin.role == "Administrator" %}selected{% endif %}>
+                                    Administrator
+                                </option>
+
+                                <option value="Super Admin"
+                                {% if admin.role == "Super Admin" %}selected{% endif %}>
+                                    Super Admin
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn btn-cac">
+
+                            Save Changes
+
+                        </button>
+
+                        <a
+                            href="/admins"
+                            class="btn btn-secondary">
+
+                            Cancel
+
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

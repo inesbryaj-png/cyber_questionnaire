@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}Cyber Awareness Platform{% endblock %}
+
+{% block content %}
+
+<nav class="navbar navbar-expand-lg public-navbar">
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            <img src="{{ url_for('static', filename='image/cac-logo.png') }}" alt="CAC" class="navbar-logo">
+             Cyber Awareness Platform
+        </a>
+
+        <div>
+            <a class="btn btn-nav-link active me-2" href="/">Home</a>
+            <a class="btn btn-nav-link me-2" href="/about">About</a>
+            <a class="btn btn-nav-link me-2" href="/services">Services</a>
+            <a class="btn btn-nav-link me-3" href="/contact">Contact</a>
+            <a class="btn btn-admin" href="/admin/login">Administrator Login</a>
+        </div>
+
+    </div>
+</nav>
+
+<section class="container py-5">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-6">
+
+            <span class="hero-eyebrow">Cybersecurity Awareness Program</span>
+
+            <h1 class="hero-title display-4">
+                Welcome to the<br>
+                <span>Cyber Awareness Platform</span>
+            </h1>
+
+            <p class="lead mt-4" style="color: var(--cac-slate);">
+                Improve your cybersecurity knowledge through interactive
+                assessments specifically designed for every department.
+            </p>
+
+            <a href="/start" class="btn btn-cac btn-lg mt-3">
+                Start Assessment
+            </a>
+
+        </div>
+
+        <div class="col-lg-6 text-center">
+
+            <div class="hero-panel">
+
+                <div class="hero-icon-circle">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+
+                <h4 class="section-heading">Protect Your Data</h4>
+
+                <p style="color: var(--cac-slate);">
+                    Stay alert against phishing, ransomware,
+                    malware and social engineering attacks.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+
+        <h2 class="section-heading">Why Cybersecurity Matters</h2>
+
+        <p style="color: var(--cac-slate); max-width: 720px; margin: 0 auto;">
+            Cyberattacks are becoming more frequent every day.
+            Human error remains one of the main causes of data breaches.
+            This platform helps employees recognize cyber threats and
+            adopt safe digital practices.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="container mb-5">
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="feature-icon-circle">
+                        <i class="bi bi-key-fill"></i>
+                    </div>
+                    <h4 class="section-heading" style="font-size: 1.15rem;">Secure Access</h4>
+                    <p style="color: var(--cac-slate);">
+                        Employees receive secure access
+                        to complete their assessment.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="feature-icon-circle">
+                        <i class="bi bi-mortarboard-fill"></i>
+                    </div>
+                    <h4 class="section-heading" style="font-size: 1.15rem;">Department Training</h4>
+                    <p style="color: var(--cac-slate);">
+                        Every department has its own
+                        cybersecurity questionnaire.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="feature-icon-circle">
+                        <i class="bi bi-bar-chart-fill"></i>
+                    </div>
+                    <h4 class="section-heading" style="font-size: 1.15rem;">Instant Results</h4>
+                    <p style="color: var(--cac-slate);">
+                        Receive your score instantly
+                        with personalized recommendations.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="container mb-5">
+
+    <div class="card tips-card">
+
+        <div class="card-header">
+            <h3 style="margin: 0; font-size: 1.2rem;">Cyber Security Tips</h3>
+        </div>
+
+        <div class="card-body p-0">
+
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><i class="bi bi-check-circle-fill"></i> Use strong and unique passwords.</li>
+                <li class="list-group-item"><i class="bi bi-check-circle-fill"></i> Enable Multi-Factor Authentication.</li>
+                <li class="list-group-item"><i class="bi bi-check-circle-fill"></i> Never click suspicious links.</li>
+                <li class="list-group-item"><i class="bi bi-check-circle-fill"></i> Keep your software updated.</li>
+                <li class="list-group-item"><i class="bi bi-check-circle-fill"></i> Report suspicious emails immediately.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="container text-center mb-5">
+
+    <a href="/start" class="btn btn-cac btn-lg me-3">
+        Take the Assessment
+    </a>
+
+    <a href="/admin/login" class="btn btn-outline-primary btn-lg">
+        Administrator Area
+    </a>
+
+</section>
+
+<footer class="public-footer text-white text-center p-4">
+
+    <h5>Cyber Awareness Platform</h5>
+    <p>Internship Project • Centrale Automobile Chérifienne</p>
+    <small>© 2026 All Rights Reserved</small>
+
+</footer>
+
+{% endblock %}

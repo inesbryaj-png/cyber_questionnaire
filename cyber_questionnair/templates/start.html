@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Start Assessment{% endblock %}
+
+{% block content %}
+
+<div class="public-shell">
+
+    <div class="public-card p-4 p-md-5">
+
+        <div class="text-center mb-4">
+            <img src="{{ url_for('static', filename='image/Logo-CAC.png') }}" alt="CAC" style="height: 50px;">
+        </div>
+
+        <span class="public-eyebrow d-block text-center">Cybersecurity Awareness Program</span>
+
+        <h2 class="text-center mb-4" style="color: var(--cac-navy);">
+            Enter Your Access Code
+        </h2>
+
+        <form method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Access Code</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    name="code"
+                    placeholder="Enter your code"
+                    required>
+            </div>
+
+            <button class="btn btn-cac w-100">
+                Start Assessment
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

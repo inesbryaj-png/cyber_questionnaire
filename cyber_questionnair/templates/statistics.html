@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Statistics{% endblock %}
+
+{% block content %}
+
+<div class="app-shell">
+
+    {% include "_sidebar.html" %}
+
+    <div class="app-main">
+
+        <div class="app-topbar">
+            <div>
+                <h1>Statistics</h1>
+                <div class="subtitle">Awareness levels and completion overview</div>
+            </div>
+        </div>
+
+        <div class="app-content">
+
+            <div class="row g-4 mb-4">
+
+                <div class="col-lg-7">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="section-heading mb-3" style="font-size: 1.1rem;">Success Rate by Department</h5>
+                            <canvas id="deptChart" height="220" data-labels='{{ dept_labels | tojson | safe }}' data-rates='{{ dept_rates | tojson | safe }}'></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="section-heading mb-3" style="font-size: 1.1rem;">Employee Status</h5>
+                            <canvas id="statusChart" height="220" data-labels='{{ status_labels | tojson | safe }}' data-counts='{{ status_counts | tojson | safe }}'></canvas>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="section-heading mb-3" style="font-size: 1.1rem;">By Questionnaire</h5>
+
+                    <table class="table table-hover mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Questionnaire</th>
+                                <th>Department</th>
+                                <th>Attempts</th>
+                                <th>Avg. Success Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for q in questionnaire_stats %}
+                            <tr>
+                                <td>{{ q.nom }}</td>
+                                <td>{{ q.departement }}</td>
+                                <td class="font-monospace">{{ q.attempts }}</td>
+                                <td class="font-monospace">{{ q.avg_rate | round }}%</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+    const deptEl = document.getElementById('deptChart');
+    const statusEl = document.getElementById('statusChart');
+
+    const deptLabels = JSON.parse(deptEl.dataset.labels || '[]');
+    const deptRates = JSON.parse(deptEl.dataset.rates || '[]');
+    const statusLabels = JSON.parse(statusEl.dataset.labels || '[]');
+    const statusCounts = JSON.parse(statusEl.dataset.counts || '[]');
+
+    new Chart(document.getElementById('deptChart'), {
+        type: 'bar',
+        data: {
+            labels: deptLabels,
+            datasets: [{
+                label: 'Success rate (%)',
+                data: deptRates,
+                backgroundColor: '#0046ff',
+                borderRadius: 6,
+            }]
+        },
+        options: {
+            scales: { y: { beginAtZero: true, max: 100 } },
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: statusLabels,
+            datasets: [{
+                data: statusCounts,
+                backgroundColor: ['#c7cedd', '#0046ff', '#16a34a'],
+            }]
+        },
+        options: {
+            plugins: { legend: { position: 'bottom' } }
+        }
+    });
+</script>
+
+{% endblock %}

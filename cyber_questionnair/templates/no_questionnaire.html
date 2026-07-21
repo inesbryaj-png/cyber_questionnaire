@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Questionnaire Not Ready{% endblock %}
+
+{% block content %}
+
+<div class="public-shell">
+
+    <div class="public-card p-4 p-md-5 text-center" style="max-width: 480px;">
+
+        <div class="hero-icon-circle" style="margin: 0 auto 20px; background: var(--cac-steel);">
+            <i class="bi bi-hourglass-split"></i>
+        </div>
+
+        <span class="public-eyebrow">Please check back later</span>
+        <h2 class="mb-3" style="color: var(--cac-navy);">Not Ready Yet</h2>
+
+        <p style="color: var(--cac-slate);">
+            The questionnaire for the chosen department is not yet ready.
+        </p>
+
+        <a href="/" class="btn btn-cac mt-3">Back Home</a>
+
+    </div>
+
+</div>
+
+{% endblock %}

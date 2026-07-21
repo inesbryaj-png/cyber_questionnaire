@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Administrator Login{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid" style="min-height:100vh; background:linear-gradient(135deg,#eef5ff,#dbeafe);">
+
+    <div class="row justify-content-center align-items-center" style="min-height:100vh;">
+
+        <div class="col-lg-5 col-md-7 col-sm-10">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-body p-5">
+
+                    <div class="text-center mb-4">
+
+                        <img src="{{ url_for('static', filename='image/cac-logo.png') }}"
+                             width="85"
+                             class="mb-3">
+
+                        <h2 class="fw-bold">
+                            Administrator Login
+                        </h2>
+
+                        <p class="text-muted">
+                            Cyber Awareness Platform
+                        </p>
+
+                    </div>
+
+                    {% if error %}
+                    <div class="alert alert-danger">
+                        {{ error }}
+                    </div>
+                    {% endif %}
+
+                    <form method="POST">
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Username
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    <i class="bi bi-person-fill"></i>
+                                </span>
+
+                                <input
+                                    type="text"
+                                    name="username"
+                                    class="form-control"
+                                    placeholder="Enter your username"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Password
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    <i class="bi bi-lock-fill"></i>
+                                </span>
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    class="form-control"
+                                    placeholder="Enter your password"
+                                    required>
+
+                                <button
+                                    class="btn btn-outline-secondary"
+                                    type="button"
+                                    onclick="togglePassword()">
+
+                                    <i id="eyeIcon" class="bi bi-eye"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <button class="btn btn-cac w-100 py-2">
+
+                            <i class="bi bi-box-arrow-in-right"></i>
+
+                            Login
+
+                        </button>
+
+                    </form>
+
+                    <hr class="my-4">
+
+                    <div class="text-center">
+
+                        <a href="/" class="text-decoration-none">
+
+                            <i class="bi bi-arrow-left"></i>
+
+                            Back to Home
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function togglePassword(){
+
+    const password=document.getElementById("password");
+    const eye=document.getElementById("eyeIcon");
+
+    if(password.type==="password"){
+
+        password.type="text";
+        eye.className="bi bi-eye-slash";
+
+    }else{
+
+        password.type="password";
+        eye.className="bi bi-eye";
+
+    }
+
+}
+
+</script>
+
+{% endblock %}

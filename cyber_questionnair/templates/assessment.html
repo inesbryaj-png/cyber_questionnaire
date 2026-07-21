@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Cyber Awareness Assessment{% endblock %}
+
+{% block content %}
+
+<div class="public-shell" style="align-items: flex-start; padding-top: 60px; padding-bottom: 60px;">
+
+    <div class="public-card p-4 p-md-5" style="max-width: 700px;">
+
+        <span class="public-eyebrow">{{ questionnaire.departement }}</span>
+        <h2 class="mb-4" style="color: var(--cac-navy);">{{ questionnaire.nom }}</h2>
+
+        <form method="POST">
+
+            {% for question in questions %}
+
+            <div class="mb-4 pb-3" style="border-bottom: 1px solid var(--cac-line);">
+
+                <h5 style="color: var(--cac-navy); font-size: 1.05rem;">
+                    {{ loop.index }}. {{ question.question.texte }}
+                </h5>
+
+                {% for choix in question.choix %}
+
+                <div class="form-check mt-2">
+                    <input
+                        class="form-check-input"
+                        type="radio"
+                        name="question{{ question.question.id }}"
+                        value="{{ choix.id }}"
+                        required>
+
+                    <label class="form-check-label" style="color: var(--cac-slate);">
+                        {{ choix.texte }}
+                    </label>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% endfor %}
+
+            <button class="btn btn-cac btn-lg w-100 mt-2">
+                Submit Assessment
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

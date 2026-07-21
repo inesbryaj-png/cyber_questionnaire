@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Code Already Used{% endblock %}
+
+{% block content %}
+
+<div class="public-shell">
+
+    <div class="public-card p-4 p-md-5 text-center" style="max-width: 440px;">
+
+        <div class="hero-icon-circle" style="margin: 0 auto 20px; background: var(--cac-steel);">
+            <i class="bi bi-lock-fill"></i>
+        </div>
+
+        <span class="public-eyebrow">Already completed</span>
+        <h2 class="mb-3" style="color: var(--cac-navy);">This Code Has Already Been Used</h2>
+
+        <p style="color: var(--cac-slate);">
+            You have already completed this assessment. Each access
+            code can only be used once.
+        </p>
+
+        <a href="/" class="btn btn-cac mt-3">Back Home</a>
+
+    </div>
+
+</div>
+
+{% endblock %}

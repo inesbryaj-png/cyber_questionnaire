@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Training Needed{% endblock %}
+
+{% block content %}
+
+<div class="app-shell">
+
+    {% include "_sidebar.html" %}
+
+    <div class="app-main">
+
+        <div class="app-topbar">
+            <div>
+                <h1>Employees Needing Training</h1>
+                <div class="subtitle">Score below {{ threshold }}% — a training session is recommended</div>
+            </div>
+        </div>
+
+        <div class="app-content">
+
+            {% if employees %}
+
+            <table class="table table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Employee</th>
+                        <th>Department</th>
+                        <th>Score</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                {% for emp in employees %}
+                    <tr>
+                        <td>{{ emp.prenom }} {{ emp.nom }}</td>
+                        <td>{{ emp.departement }}</td>
+                        <td>
+                            <span class="badge bg-danger">{{ emp.pourcentage }}%</span>
+                            <span class="font-monospace" style="color: var(--cac-slate); font-size: 0.85rem;">({{ emp.score }}/{{ emp.total }})</span>
+                        </td>
+                        <td style="color: var(--cac-slate); font-size: 0.9rem;">{{ emp.completed_at }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+
+            </table>
+
+            {% else %}
+            <div class="alert alert-success">
+                No employee is currently below the {{ threshold }}% threshold. 🎉
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

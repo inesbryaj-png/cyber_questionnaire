@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Cyber Awareness Platform{% endblock %}
+
+{% block content %}
+
+<div class="app-shell">
+
+    {% include "_sidebar.html" %}
+
+    <div class="app-main">
+
+        <div class="app-topbar">
+            <div>
+                <h1>Cyber Awareness Dashboard</h1>
+                <div class="subtitle">Welcome back, Administrator</div>
+            </div>
+            <div class="user-tag">{{ admin_username.upper()}}</div>
+        </div>
+
+        <div class="app-content">
+
+            <div class="row g-4">
+
+                <div class="col-md-3">
+                    <div class="card stat-card bracket-frame">
+                        <h6>Employees</h6>
+                        <h1>{{ total_employees }}</h1>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card stat-card bracket-frame">
+                        <h6>Departments</h6>
+                        <h1>{{ total_departments }}</h1>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card stat-card bracket-frame">
+                        <h6>Questionnaires</h6>
+                        <h1>{{ total_questionnaires }}</h1>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card stat-card bracket-frame">
+                        <h6>Success Rate</h6>
+                        <h1>{{ response_rate }}%</h1>
+                    </div>
+                </div>
+
+            </div>
+
+            <h3 class="section-heading mt-5 mb-4" style="font-size: 1.3rem;">Quick Actions</h3>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <a href="/questionnaires" class="text-decoration-none">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <div class="feature-icon-circle">
+                                    <i class="bi bi-clipboard2-check-fill"></i>
+                                </div>
+                                <h4 class="section-heading" style="font-size: 1.15rem;">Manage Questionnaires</h4>
+                                <p style="color: var(--cac-slate);">
+                                    Create, edit and organize cybersecurity assessments.
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="/employees" class="text-decoration-none">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <div class="feature-icon-circle">
+                                    <i class="bi bi-people-fill"></i>
+                                </div>
+                                <h4 class="section-heading" style="font-size: 1.15rem;">Manage Employees</h4>
+                                <p style="color: var(--cac-slate);">
+                                    Add employees and assign departments.
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="/results" class="text-decoration-none">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <div class="feature-icon-circle">
+                                    <i class="bi bi-bar-chart-fill"></i>
+                                </div>
+                                <h4 class="section-heading" style="font-size: 1.15rem;">Results</h4>
+                                <p style="color: var(--cac-slate);">
+                                    View employees's scores and recommendations.
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="row g-4 mt-1">
+
+                <div class="col-md-4">
+                    <a href="/statistics" class="text-decoration-none">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <div class="feature-icon-circle">
+                                    <i class="bi bi-graph-up-arrow"></i>
+                                </div>
+                                <h4 class="section-heading" style="font-size: 1.15rem;">Statistics</h4>
+                                <p style="color: var(--cac-slate);">
+                                    Analyze awareness levels by department.
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="feature-icon-circle">
+                                <i class="bi bi-shield-fill-check"></i>
+                            </div>
+                            <h4 class="section-heading" style="font-size: 1.15rem;">Cyber Status</h4>
+                            <p style="color: var(--cac-slate);">
+                                Platform operational. All systems secure.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

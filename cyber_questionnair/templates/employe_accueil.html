@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Cyber Awareness Platform — CAC{% endblock %}
+
+{% block content %}
+<div class="employe-shell">
+    <div class="employe-signature"><span>STAGE — INES BRYAJ</span></div>
+
+    <div class="employe-main">
+        {% include "_navbar_employe.html" %}
+
+        <div class="glass-hero">
+            <div>
+                <span class="eyebrow">Plateforme de sensibilisation</span>
+                <h1>Cyber Awareness Platform</h1>
+
+                <form class="access-form" method="POST" action="/employe/verifier">
+                    <label>Enter your access code</label>
+                    <input type="text" name="code_acces" placeholder="Ex : CAC-4F82">
+                    <button type="submit">Continue →</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

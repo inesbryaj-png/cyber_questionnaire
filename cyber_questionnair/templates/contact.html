@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Contact — Cyber Awareness Platform{% endblock %}
+
+{% block content %}
+
+<nav class="navbar navbar-expand-lg public-navbar">
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            <img src="{{ url_for('static', filename='image/cac-logo.png') }}" alt="CAC" class="navbar-logo">
+            Cyber Awareness Platform
+        </a>
+
+        <div>
+            <a class="btn btn-nav-link me-2" href="/">Home</a>
+            <a class="btn btn-nav-link me-2" href="/about">About</a>
+            <a class="btn btn-nav-link me-2" href="/services">Services</a>
+            <a class="btn btn-nav-link active me-3" href="/contact">Contact</a>
+            <a class="btn btn-admin" href="/admin/login">Administrator Login</a>
+        </div>
+
+    </div>
+</nav>
+
+<section class="page-header">
+    <div class="container">
+        <span class="hero-eyebrow">Get in touch</span>
+        <h1 class="hero-title" style="font-size: 2.5rem;">Contact Us</h1>
+    </div>
+</section>
+
+<section class="container py-5">
+
+    <div class="row g-4">
+
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-body">
+
+                    {% if sent %}
+<div class="alert alert-success">
+    Thank you! Your message has been sent successfully.
+</div>
+{% endif %}
+
+<form method="POST">
+
+    <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input type="text" name="name" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Message</label>
+        <textarea name="message" class="form-control" rows="5" required></textarea>
+    </div>
+
+    <button class="btn btn-cac">Send</button>
+
+</form>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="hero-panel h-100">
+                <div class="feature-icon-circle" style="margin: 0 0 16px;">
+                    <i class="bi bi-envelope-fill"></i>
+                </div>
+                <h4 class="section-heading" style="font-size: 1.15rem;">IT Department</h4>
+                <p style="color: var(--cac-slate);">contact@cac.ma</p>
+
+                <div class="feature-icon-circle" style="margin: 24px 0 16px;">
+                    <i class="bi bi-geo-alt-fill"></i>
+                </div>
+                <h4 class="section-heading" style="font-size: 1.15rem;">Location</h4>
+                <p style="color: var(--cac-slate);">Casablanca, Morocco</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mt-4">
+        <a href="/" class="btn btn-outline-primary">Back Home</a>
+    </div>
+
+</section>
+
+<footer class="public-footer text-white text-center p-4">
+    <h5>Cyber Awareness Platform</h5>
+    <p>Internship Project • Centrale Automobile Chérifienne</p>
+    <small>© 2026 All Rights Reserved</small>
+</footer>
+
+{% endblock %}

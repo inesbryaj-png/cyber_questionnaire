@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Add Administrator{% endblock %}
+
+{% block content %}
+
+<div class="app-shell">
+
+    {% include "_sidebar.html" %}
+
+    <div class="app-main">
+
+        <div class="app-topbar">
+            <div>
+                <h1>Add Administrator</h1>
+                <div class="subtitle">Create a new administrator account</div>
+            </div>
+        </div>
+
+        <div class="app-content">
+
+            <div class="card" style="max-width: 640px;">
+                <div class="card-body">
+
+                    <form method="POST">
+
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            <input type="text" name="username" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" name="password" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Role</label>
+                            <select name="role" class="form-select">
+                                <option value="Administrator">Administrator</option>
+                                <option value="Super Admin">Super Admin</option>
+                            </select>

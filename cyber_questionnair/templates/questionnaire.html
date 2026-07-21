@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% if questionnaire %}Edit questionnaire{% else %}Add questionnaire{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h3>
+                {% if questionnaire %}
+                    Edit « {{ questionnaire.nom }} »
+                {% else %}
+                    Add new questionnaire
+                {% endif %}
+            </h3>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST"
+                  action="{% if questionnaire %}/modifier/{{ questionnaire.id }}{% else %}/ajouter{% endif %}">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Questionnaire Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="nom"
+                        class="form-control"
+                        placeholder="Ex : Cybersecurity Finance"
+                        value="{{ questionnaire.nom if questionnaire else '' }}"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Department
+                    </label>
+
+                    <select
+                        name="department"
+                        class="form-select">
+
+                        {% set depts = ["Direction générale", "IT", "Finance", "RH", "Commercial", "S.A.V"] %}
+
+                        {% for d in depts %}
+                            <option {% if questionnaire and questionnaire.departement == d %}selected{% endif %}>
+                                {{ d }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Number of Questions
+                    </label>
+
+                    <input
+                        type="number"
+                        name="nb_questions"
+                        class="form-control"
+                        value="{{ questionnaire.nb_questions if questionnaire else '' }}"
+                        required>
+
+                </div>
+
+                <button type="submit" class="btn btn-danger">
+                    {% if questionnaire %}Save Changes{% else %}Save{% endif %}
+                </button>
+
+                <a href="/questionnaires" class="btn btn-secondary">
+                    Return
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

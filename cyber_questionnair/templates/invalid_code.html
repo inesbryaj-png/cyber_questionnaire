@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Invalid Access Code{% endblock %}
+
+{% block content %}
+
+<div class="public-shell">
+
+    <div class="public-card p-4 p-md-5 text-center" style="max-width: 420px;">
+
+        <div class="hero-icon-circle" style="margin: 0 auto 20px; background: var(--cac-danger);">
+            <i class="bi bi-x-lg"></i>
+        </div>
+
+        <span class="public-eyebrow">Access denied</span>
+        <h2 class="mb-3" style="color: var(--cac-navy);">Invalid Access Code</h2>
+
+        <p style="color: var(--cac-slate);">
+            The code you entered doesn't match any active assessment.
+            Please check your email and try again.
+        </p>
+
+        <a href="/start" class="btn btn-cac mt-3">Try Again</a>
+
+    </div>
+
+</div>
+
+{% endblock %}

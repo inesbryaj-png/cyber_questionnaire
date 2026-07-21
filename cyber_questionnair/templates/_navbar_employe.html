@@ -1,0 +1,13 @@
+<nav class="employe-nav">
+    <div class="brand-mark">
+        <div class="grid-icon"><span></span><span></span><span></span><span></span></div>
+        <span class="cac-wordmark">CAC<span>/</span>SEC</span>
+    </div>
+
+    <div class="links">
+        <a href="/employe" class="{% if request.path == '/employe' %}active{% endif %}">Home</a>
+        <a href="/employe/bienvenue" class="{% if request.path == '/employe/bienvenue' %}active{% endif %}">About</a>
+        <a href="/employe/departement" class="{% if request.path == '/employe/departement' %}active{% endif %}">Department</a>
+        <a href="/employe/contact" class="{% if request.path == '/employe/contact' %}active{% endif %}">Contact</a>
+    </div>
+</nav>

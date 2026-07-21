@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Services — Cyber Awareness Platform{% endblock %}
+
+{% block content %}
+
+<nav class="navbar navbar-expand-lg public-navbar">
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            <img src="{{ url_for('static', filename='image/cac-logo.png') }}" alt="CAC" class="navbar-logo">
+            Cyber Awareness Platform
+        </a>
+
+        <div>
+            <a class="btn btn-nav-link me-2" href="/">Home</a>
+            <a class="btn btn-nav-link me-2" href="/about">About</a>
+            <a class="btn btn-nav-link active me-2" href="/services">Services</a>
+            <a class="btn btn-nav-link me-3" href="/contact">Contact</a>
+            <a class="btn btn-admin" href="/admin/login">Administrator Login</a>
+        </div>
+
+    </div>
+</nav>
+
+<section class="page-header text-center">
+    <div class="container">
+        <span class="hero-eyebrow">What we offer</span>
+        <h1 class="hero-title" style="font-size: 2.5rem;">Our Services</h1>
+        <p class="lead mt-3" style="color: var(--cac-slate); max-width: 640px; margin: 0 auto;">
+            A complete toolkit to assess, train and track cybersecurity
+            awareness across every department at CAC.
+        </p>
+    </div>
+</section>
+
+<section class="container py-5">
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="feature-icon-circle">
+                        <i class="bi bi-diagram-3-fill"></i>
+                    </div>
+                    <h4 class="section-heading" style="font-size: 1.15rem;">Department-Based Questionnaires</h4>
+                    <p style="color: var(--cac-slate);">
+                        Each department receives assessments tailored
+                        to its own specific risks and responsibilities.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="feature-icon-circle">
+                        <i class="bi bi-key-fill"></i>
+                    </div>
+                    <h4 class="section-heading" style="font-size: 1.15rem;">Secure Access</h4>
+                    <p style="color: var(--cac-slate);">
+                        Every employee receives a unique access code —
+                        no accounts, no passwords to manage.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="feature-icon-circle">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                    </div>
+                    <h4 class="section-heading" style="font-size: 1.15rem;">Instant Evaluation</h4>
+                    <p style="color: var(--cac-slate);">
+                        Scores are calculated automatically the moment
+                        an assessment is submitted.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="feature-icon-circle">
+                        <i class="bi bi-clipboard-data-fill"></i>
+                    </div>
+                    <h4 class="section-heading" style="font-size: 1.15rem;">Performance Reports</h4>
+                    <p style="color: var(--cac-slate);">
+                        Administrators can track completion rates and
+                        results across the whole organization.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="/" class="btn btn-cac btn-lg">Back Home</a>
+    </div>
+
+</section>
+
+<footer class="public-footer text-white text-center p-4">
+    <h5>Cyber Awareness Platform</h5>
+    <p>Internship Project • Centrale Automobile Chérifienne</p>
+    <small>© 2026 All Rights Reserved</small>
+</footer>
+
+{% endblock %}
