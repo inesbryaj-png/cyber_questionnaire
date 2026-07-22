@@ -4,8 +4,6 @@ import sqlite3
 import string
 import smtplib
 import ssl
-import hashlib
-import hmac
 from email.message import EmailMessage
 from werkzeug.security import generate_password_hash, check_password_hash  # type: ignore[import]
 from functools import wraps
@@ -227,6 +225,7 @@ def ajouter():
 
 
 @app.route("/supprimer/<int:id>", methods=["POST"])
+@login_required
 def supprimer(id):
 
     conn = sqlite3.connect("database.db")
@@ -278,6 +277,7 @@ def modifier(id):
     )
 
 @app.route("/questionnaire/<int:id>/questions")
+@login_required
 def voir_questions(id):
 
     conn = sqlite3.connect("database.db")
@@ -325,6 +325,7 @@ def voir_questions(id):
 
 
 @app.route("/questionnaire/<int:id>/ajouter_question", methods=["GET", "POST"])
+@login_required
 def ajouter_question(id):
 
     conn = sqlite3.connect("database.db")
@@ -381,6 +382,7 @@ def ajouter_question(id):
     )
 
 @app.route("/departments")
+@login_required
 def departments():
 
     conn = sqlite3.connect("database.db")
@@ -399,6 +401,7 @@ def departments():
     )
 
 @app.route("/department/add", methods=["GET", "POST"])
+@login_required
 def add_department():
 
     if request.method == "POST":
@@ -476,6 +479,7 @@ def employees():
     )
 
 @app.route("/results")
+@login_required
 def results():
 
     conn = sqlite3.connect("database.db")
@@ -668,28 +672,6 @@ CAC Information Security Team
 
     return redirect("/employees")
 
-@app.route("/test-mail")
-def test_mail():
-
-    msg = Message(
-        subject="Test CAC Cyber Awareness",
-        recipients=["bryaj.ines7@gmail.com"]
-    )
-
-    msg.body = """
-Hello,
-
-This is a test email sent from your Flask application.
-
-If you receive this message, the Gmail configuration is working correctly.
-
-Best regards,
-CAC Cyber ​​Awareness
-"""
-
-    mail.send(msg)
-
-    return "Email sent with successfully!"
 
 @app.route("/start", methods=["GET", "POST"])
 def start():
