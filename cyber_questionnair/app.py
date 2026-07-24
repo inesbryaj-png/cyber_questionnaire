@@ -56,6 +56,11 @@ def generer_code(length=8):
     characters = string.ascii_uppercase + string.digits
     return "".join(random.choice(characters) for _ in range(length))
 
+
+def generate_code(length=8):
+    return generer_code(length)
+
+
 def login_required(f):
 
     @wraps(f)
@@ -197,18 +202,19 @@ def ajouter():
 
         nom = request.form["nom"]
         departement = request.form["departement"]
-        nb_questions = request.form["nb_questions"]
-
+        code = generate_code()
         cursor.execute("""
             INSERT INTO questionnaires
-            (nom, departement, nb_questions, statut)
-            VALUES (?, ?, ?, ?)
-        """, (nom, departement, nb_questions, "Actif"))
+            (nom, departement, nb_questions, statut, code)
+            VALUES (?, ?, ?, ?, ?)
+        """, (nom, departement, 0, "Actif", code))
+
+        questionnaire_id = cursor.lastrowid
 
         conn.commit()
         conn.close()
 
-        return redirect("/questionnaires")
+        return redirect(f"/questionnaire/{questionnaire_id}/ajouter_question")
 
     cursor.execute("SELECT * FROM departments ORDER BY name")
     departments = cursor.fetchall()
@@ -336,7 +342,7 @@ def ajouter_question(id):
     if request.method == "POST":
 
         texte_question = request.form["texte_question"]
-        correct = request.form["correct"]
+        correct = request.form.getlist("correct")
 
         cursor.execute(
             "INSERT INTO questions (questionnaire_id, texte) VALUES (?, ?)",
@@ -345,13 +351,20 @@ def ajouter_question(id):
 
         question_id = cursor.lastrowid
 
-        for i in range(1, 5):
+        i = 1
 
-            texte_choix = request.form.get(f"choix_{i}", "").strip()
+        while True:
+
+            texte_choix = request.form.get(f"choix_{i}")
+
+            if texte_choix is None:
+                break
+
+            texte_choix = texte_choix.strip()
 
             if texte_choix:
 
-                est_correct = 1 if str(i) == correct else 0
+                est_correct = 1 if str(i) in correct else 0
 
                 cursor.execute(
                     """
@@ -362,10 +375,22 @@ def ajouter_question(id):
                     (question_id, texte_choix, est_correct)
                 )
 
+            i += 1
+
+        cursor.execute("""
+        UPDATE questionnaires
+        SET nb_questions = (
+            SELECT COUNT(*)
+            FROM questions
+            WHERE questionnaire_id = ?
+        )
+        WHERE id = ?
+""", (id, id))
+
         conn.commit()
         conn.close()
 
-        return redirect(f"/questionnaire/{id}/questions")
+        return redirect(f"/questionnaire/{id}/ajouter_question")
 
     cursor.execute(
         "SELECT * FROM questionnaires WHERE id = ?",
@@ -749,21 +774,30 @@ def assessment(employee_id):
         for item in questions_avec_choix:
             question_id = item["question"]["id"]
             champ = f"question{question_id}"
-            choix_id_soumis = request.form.get(champ)
+            choix_id_soumis = request.form.getlist(champ)
 
-            if choix_id_soumis:
-                cursor.execute(
-                    "SELECT est_correct FROM choix WHERE id = ?",
-                    (choix_id_soumis,)
-                )
-                resultat = cursor.fetchone()
-                if resultat and resultat["est_correct"] == 1:
-                    score += 1
+            cursor.execute(
+                "SELECT id FROM choix WHERE question_id = ? AND est_correct = 1",
+                (question_id,)
+            )
 
-        cursor.execute("""
+            bonnes_reponses = {
+                str(row["id"])
+                for row in cursor.fetchall()
+            }
+
+            reponses_utilisateur = set(choix_id_soumis)
+
+            if reponses_utilisateur == bonnes_reponses:
+                score += 1
+
+        cursor.execute(
+            """
             INSERT INTO results (employee_id, questionnaire_id, score, total, completed_at)
             VALUES (?, ?, ?, ?, datetime('now'))
-        """, (employee_id, questionnaire["id"], score, total))
+            """,
+            (employee_id, questionnaire["id"], score, total)
+        )
 
         cursor.execute(
             "UPDATE employes SET statut = 'Completed' WHERE id = ?",

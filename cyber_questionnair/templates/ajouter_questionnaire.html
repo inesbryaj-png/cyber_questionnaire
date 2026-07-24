@@ -48,15 +48,8 @@
                             </select>
                         </div>
 
-                        <div class="mb-3">
-                            <label class="form-label">Number of Questions</label>
-                            <input type="number" name="nb_questions" class="form-control"
-                                   value="{{ questionnaire.nb_questions if questionnaire else '' }}"
-                                   required>
-                        </div>
-
                         <button type="submit" class="btn btn-cac">
-                            {% if questionnaire %}Save Changes{% else %}Save{% endif %}
+                            {% if questionnaire %}Save Changes{% else %}Continue{% endif %}
                         </button>
                         <a href="/questionnaires" class="btn btn-secondary">Back</a>
 
